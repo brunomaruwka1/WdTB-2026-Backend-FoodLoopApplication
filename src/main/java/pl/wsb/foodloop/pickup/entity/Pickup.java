@@ -3,6 +3,7 @@ package pl.wsb.foodloop.pickup.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import pl.wsb.foodloop.reservation.entity.Reservation;
 
 @Entity
 @Table(name = "pickup")
@@ -31,12 +32,13 @@ public class Pickup {
     }
 
     public Pickup(LocalDateTime pickupDate, String pickupCode,
-                  String customerName, Boolean confirmed, Address address) {
+                  String customerName, Boolean confirmed, Address address, Reservation reservation) {
         this.pickupDate = pickupDate;
         this.pickupCode = pickupCode;
         this.customerName = customerName;
         this.confirmed = confirmed;
         this.address = address;
+        this.reservation = reservation;
     }
 
     public Long getId() {
@@ -62,4 +64,13 @@ public class Pickup {
     public Address getAddress() {
         return address;
     }
+
+    public Reservation getReservation() {
+        return reservation;
+    }
+
+    // Jeden odbiór dotyczy jednej rezerwacji
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "reservation_id", nullable = false, unique = true)
+    private Reservation reservation;
 }
