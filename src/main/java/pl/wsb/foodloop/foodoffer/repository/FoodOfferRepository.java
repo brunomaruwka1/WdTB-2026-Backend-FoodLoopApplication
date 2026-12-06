@@ -1,7 +1,10 @@
 package pl.wsb.foodloop.foodoffer.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import pl.wsb.foodloop.foodoffer.entity.FoodOffer;
+import pl.wsb.foodloop.reservation.entity.ReservationStatus;
 
 import java.util.List;
 
